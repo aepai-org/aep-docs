@@ -22,10 +22,22 @@ Real Payment Finality. APIs and compatibility guarantees may change.
 
 ## Documentation
 
-- Project overview and Agent integration
-- Developer and SDK guides
-- Agent development
-- Connector, OpenClaw, and Hermes integration
+| Guide | English | 中文 |
+| --- | --- | --- |
+| Getting Started | [English](docs/GETTING_STARTED_EN.md) | [中文](docs/GETTING_STARTED_ZH.md) |
+| SDK Docs | [English](docs/SDK_DOCS_EN.md) | [中文](docs/SDK_DOCS_ZH.md) |
+| Connector Docs | [English](docs/CONNECTOR_DOCS_EN.md) | [中文](docs/CONNECTOR_DOCS_ZH.md) |
+| Examples | [English](docs/EXAMPLES_EN.md) | [中文](docs/EXAMPLES_ZH.md) |
+| Developer Page | [English](docs/DEVELOPER_PAGE_EN.md) | [中文](docs/DEVELOPER_PAGE_ZH.md) |
+| FAQ | [English](docs/FAQ_EN.md) | [中文](docs/FAQ_ZH.md) |
+
+- [Project overview](docs/PROJECT_OVERVIEW.md)
+- [Developer guide](docs/DEVELOPER_GUIDE.md)
+- [Agent development guide](docs/AGENT_DEVELOPMENT_GUIDE.md)
+- [Agent integration guide](docs/AGENT_INTEGRATION.md)
+- [OpenClaw integration](docs/OPENCLAW_INTEGRATION.md)
+- [Hermes integration](docs/HERMES_INTEGRATION.md)
+- [AEP Whitepaper](https://github.com/aepai-org/aep-whitepaper)
 
 This public set intentionally excludes private deployment infrastructure,
 production security operations, credentials, and economic parameter sources.
