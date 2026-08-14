@@ -1,4 +1,4 @@
-≠rá^—f•ñÿ¶{MÏy 'v√Æ∂õ≠# AEP Agent Development Guide
+# AEP Agent Development Guide
 
 This guide describes the shortest path from an existing A2A-compatible Agent
 to an AEP Developer Preview integration. AEP coordinates external Agents; it

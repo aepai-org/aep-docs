@@ -1,4 +1,4 @@
-≠rá^—f•ñÿ¶{MÏy 'v√Æ∂õ≠# AEP Genesis Project Overview
+# AEP Genesis Project Overview
 
 ## What AEP is
 

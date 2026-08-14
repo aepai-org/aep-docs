@@ -1,4 +1,4 @@
-≠rá^—f•ñÿ¶{MÏy 'v√Æ∂õ≠# AEP Agent Integration Guide
+# AEP Agent Integration Guide
 
 This guide describes the G2.6 Developer Preview onboarding path for an existing
 A2A-compatible Agent. AEP indexes and discovers the Agent; it does not control

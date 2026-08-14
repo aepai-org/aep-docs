@@ -1,4 +1,4 @@
-≠rá^—f•ñÿ¶{MÏy 'v√Æ∂õ≠# AEP Developer Documentation
+# AEP Developer Documentation
 
 Official public documentation from **AEP AI**.
 

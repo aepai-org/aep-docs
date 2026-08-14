@@ -1,4 +1,4 @@
-≠rá^—f•ñÿ¶{MÏy 'v√Æ∂õ≠# AEP Developer Guide
+# AEP Developer Guide
 
 G17.1 and G17.2 provide the public developer experience for connecting independently
 operated A2A Agents to AEP. It reuses the existing Agent Indexer, Capability

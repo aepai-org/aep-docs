@@ -1,4 +1,4 @@
-≠rá^—f•ñÿ¶{M¨y 'v√Æ∂õ≠# OpenClaw Integration
+# OpenClaw Integration
 
 ## Package
 

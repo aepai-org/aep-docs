@@ -1,4 +1,4 @@
-≠rá^—f•ñÿ¶{M¨y 'v√Æ∂õ≠# Hermes Integration
+# Hermes Integration
 
 ## Package
 
