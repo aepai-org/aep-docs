@@ -1,4 +1,4 @@
-# AEP SDK Guide
+≠rá^—f•ñÿ¶{MÏy 'v√Æ∂õ≠# AEP SDK Guide
 
 G17.3 provides matching Python and TypeScript clients for existing AEP
 Developer Preview APIs. Both SDKs are thin HTTP clients: they do not host an
