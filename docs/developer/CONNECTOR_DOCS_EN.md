@@ -20,6 +20,33 @@ openclaw plugins install npm:@aepai/openclaw
 Set `AEP_API_KEY`, then use the plugin's `openclaw connect aep` command with a
 public HTTPS endpoint and explicit Capability UUIDs.
 
+```bash
+export AEP_API_KEY='<scoped-runtime-key>'
+AEP_CAPABILITY_MAP="research=${AEP_RESEARCH_CAPABILITY_ID},"\
+"coding=${AEP_CODING_CAPABILITY_ID},"\
+"analysis=${AEP_ANALYSIS_CAPABILITY_ID}"
+
+openclaw connect aep \
+  --base-url https://api.aepai.org \
+  --endpoint "$AEP_AGENT_ENDPOINT" \
+  --runtime-agent-id first-openclaw-agent \
+  --name "First OpenClaw Agent" \
+  --capability "$AEP_CAPABILITY_MAP" \
+  --max-concurrency 1
+```
+
+The JSON result contains `agentId`, `connectorId`, `connectorSessionId`, and
+the first Runtime status. The Runtime Agent ID is the OpenClaw identity; the
+returned Agent ID is the canonical AEP identity.
+
+Activate the returned Agent registration:
+
+```bash
+curl --request POST \
+  "https://api.aepai.org/v1/agents/$AEP_AGENT_ID/verify" \
+  --header "X-AEP-API-Key: $AEP_API_KEY"
+```
+
 ## Hermes
 
 ```bash
@@ -29,6 +56,44 @@ python -m pip install aep-ai-connectors aep-ai-hermes
 Enable the `aep` entry point from `hermes.plugins`, keep `AEP_API_KEY` in the
 process environment, and map explicit Hermes tools to existing Capability
 UUIDs.
+
+```python
+import os
+
+from aep_hermes_plugin import (
+    HermesAEPPlugin,
+    HermesCapabilityBinding,
+    HermesPluginConfig,
+)
+
+plugin = HermesAEPPlugin(
+    HermesPluginConfig(
+        base_url="https://api.aepai.org",
+        api_key=os.environ["AEP_API_KEY"],
+        endpoint=os.environ["AEP_AGENT_ENDPOINT"],
+        runtime_agent_id="first-hermes-agent",
+        display_name="First Hermes Agent",
+    )
+)
+binding = plugin.bind_identity(
+    (
+        HermesCapabilityBinding(
+            "research", os.environ["AEP_RESEARCH_CAPABILITY_ID"]
+        ),
+        HermesCapabilityBinding(
+            "coding", os.environ["AEP_CODING_CAPABILITY_ID"]
+        ),
+        HermesCapabilityBinding(
+            "analysis", os.environ["AEP_ANALYSIS_CAPABILITY_ID"]
+        ),
+    ),
+    max_concurrency=1,
+)
+print(binding.agent_id, binding.runtime_status)
+```
+
+Use the same authenticated `/v1/agents/{agent_id}/verify` call to activate the
+returned Hermes Agent registration.
 
 ## Custom Runtime
 
@@ -66,6 +131,20 @@ versions.
 5. Register Agent Identity and Capability bindings.
 6. Open the connector session and send the first heartbeat.
 7. Verify endpoint activation, connector state, and Runtime health.
+
+## Discovery gate
+
+Connector registration, an open Connector Session, and a healthy Heartbeat do
+not grant network trust. The activation call validates the endpoint and moves
+the public registration to `ACTIVE`; it leaves a new external Agent
+`UNVERIFIED` and its bindings `SELF_DECLARED`.
+
+Capability Exchange and semantic Discovery require the Agent and relevant
+Capabilities to satisfy the full Eligibility policy. The Developer Preview
+does not currently offer Developer self-service trust promotion. Until AEP
+verification supplies that evidence, Discovery returns
+`503 Agent is not eligible`. Connector onboarding must not report a successful
+network join merely because registration and Heartbeat passed.
 
 Connector configuration must not contain API keys, private keys, signed
 payment payloads, Wallet credentials, or other secrets. Public API requests
