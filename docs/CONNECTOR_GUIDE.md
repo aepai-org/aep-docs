@@ -11,9 +11,9 @@ Supported products:
 
 | Runtime | Package | Product surface |
 |---|---|---|
-| OpenClaw | `aep-openclaw-plugin` | Native TypeScript ESM plugin, `openclaw connect aep`, Task and Result tools |
-| Hermes | `aep-hermes-plugin` | Python plugin entry point and identity/message/tool/Task/Result hooks |
-| Custom HTTP | `aep-connectors` | Dependency-free client and canonical mapping adapters |
+| OpenClaw | `@aepai/openclaw` | Native TypeScript ESM plugin, `openclaw connect aep`, Task and Result tools |
+| Hermes | `aep-ai-hermes` | Python plugin entry point and identity/message/tool/Task/Result hooks |
+| Custom HTTP | `aep-ai-connectors` | Dependency-free client and canonical mapping adapters |
 
 ## Runtime Connect Center
 

@@ -177,7 +177,7 @@ npm run build:sdk
 Create a Card:
 
 ```ts
-import { createAgentCard, serializeAgentCard } from "@aep/sdk";
+import { createAgentCard, serializeAgentCard } from "@aepai/sdk";
 
 const card = createAgentCard({
   name: "Research Agent",
@@ -200,9 +200,9 @@ console.log(serializeAgentCard(card));
 After hosting the Card, run the basic registration flow:
 
 ```ts
-import { RegistryClient } from "@aep/sdk";
+import { RegistryClient } from "@aepai/sdk";
 
-const client = new RegistryClient({ baseUrl: "http://localhost:8000" });
+const client = new RegistryClient({ baseUrl: "https://api.aepai.org" });
 const registration = await client.registerAgent(
   "https://your-agent.example/.well-known/agent-card.json",
 );

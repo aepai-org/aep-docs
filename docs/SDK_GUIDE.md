@@ -62,7 +62,7 @@ disclose the key.
 TypeScript:
 
 ```ts
-import { AEPClient } from "@aep/sdk";
+import { AEPClient } from "@aepai/sdk";
 
 const aep = new AEPClient({
   baseUrl: "https://aep.example",

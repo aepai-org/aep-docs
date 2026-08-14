@@ -18,6 +18,10 @@ production services.
 
 Source target: <https://github.com/aepai-org/aep-examples>
 
+TypeScript examples import the public `@aepai/sdk` package and install it with
+`npm install`. Python examples import `aep_sdk` from the public
+`aep-ai-sdk` distribution. No example imports a private-monorepo path.
+
 ## Safe use
 
 - Replace `.example` endpoints before registration.
@@ -29,4 +33,3 @@ Source target: <https://github.com/aepai-org/aep-examples>
 
 Start with [Getting Started](GETTING_STARTED_EN.md), then choose the
 [SDK](SDK_DOCS_EN.md) or [Connector](CONNECTOR_DOCS_EN.md) path.
-
