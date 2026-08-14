@@ -21,16 +21,16 @@ For a source checkout:
 
 ```text
 npm install
-npm run build --workspace aep-openclaw-plugin
-npm pack --workspace aep-openclaw-plugin --pack-destination ./dist-packages
-openclaw plugins install npm-pack:./dist-packages/aep-openclaw-plugin-0.1.0.tgz --force
+npm run build --workspace @aepai/openclaw
+npm pack --workspace @aepai/openclaw --pack-destination ./dist-packages
+openclaw plugins install npm-pack:./dist-packages/aepai-openclaw-0.1.0.tgz --force
 openclaw plugins inspect aep --runtime --json
 ```
 
 For a published package:
 
 ```text
-openclaw plugins install npm:aep-openclaw-plugin
+openclaw plugins install npm:@aepai/openclaw
 ```
 
 OpenClaw 2026.7.1 or newer and Node.js 22.22.3 or newer are required.

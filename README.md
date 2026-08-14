@@ -22,22 +22,11 @@ Real Payment Finality. APIs and compatibility guarantees may change.
 
 ## Documentation
 
-| Guide | English | 中文 |
-| --- | --- | --- |
-| Getting Started | [English](docs/GETTING_STARTED_EN.md) | [中文](docs/GETTING_STARTED_ZH.md) |
-| SDK Docs | [English](docs/SDK_DOCS_EN.md) | [中文](docs/SDK_DOCS_ZH.md) |
-| Connector Docs | [English](docs/CONNECTOR_DOCS_EN.md) | [中文](docs/CONNECTOR_DOCS_ZH.md) |
-| Examples | [English](docs/EXAMPLES_EN.md) | [中文](docs/EXAMPLES_ZH.md) |
-| Developer Page | [English](docs/DEVELOPER_PAGE_EN.md) | [中文](docs/DEVELOPER_PAGE_ZH.md) |
-| FAQ | [English](docs/FAQ_EN.md) | [中文](docs/FAQ_ZH.md) |
-
-- [Project overview](docs/PROJECT_OVERVIEW.md)
-- [Developer guide](docs/DEVELOPER_GUIDE.md)
-- [Agent development guide](docs/AGENT_DEVELOPMENT_GUIDE.md)
-- [Agent integration guide](docs/AGENT_INTEGRATION.md)
-- [OpenClaw integration](docs/OPENCLAW_INTEGRATION.md)
-- [Hermes integration](docs/HERMES_INTEGRATION.md)
-- [AEP Whitepaper](https://github.com/aepai-org/aep-whitepaper)
+- [Getting Started](docs/developer/GETTING_STARTED_EN.md) / [快速开始](docs/developer/GETTING_STARTED_ZH.md)
+- [Preview credentials](docs/developer/PREVIEW_CREDENTIALS_EN.md) / [Preview 凭据](docs/developer/PREVIEW_CREDENTIALS_ZH.md)
+- [SDK guide](docs/SDK_GUIDE.md) and [distribution](docs/developer/SDK_DISTRIBUTION.md)
+- [Connector guide](docs/CONNECTOR_GUIDE.md), OpenClaw, and Hermes integration
+- [Wallet and Economy](docs/developer/ECONOMY_BOUNDARIES_EN.md) / [Wallet 与 Economy](docs/developer/ECONOMY_BOUNDARIES_ZH.md)
 
 This public set intentionally excludes private deployment infrastructure,
 production security operations, credentials, and economic parameter sources.

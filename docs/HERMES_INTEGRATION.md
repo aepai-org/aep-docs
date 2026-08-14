@@ -28,7 +28,7 @@ python -m pip install -e packages/aep-hermes-plugin
 Published installation:
 
 ```text
-python -m pip install aep-connectors aep-hermes-plugin
+python -m pip install aep-ai-connectors aep-ai-hermes
 ```
 
 Set the credential only in the runtime environment:

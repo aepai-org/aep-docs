@@ -105,7 +105,7 @@ returns `403`; invalid lifecycle transitions return `409`.
 
 ### Register Agent
 
-Index the external Agent Card with the existing `@aep/sdk` `registerAgent()`
+Index the external Agent Card with the existing `@aepai/sdk` `registerAgent()`
 flow, then claim the indexed identity for the Developer:
 
 ```http
@@ -157,15 +157,18 @@ Content-Type: application/json
 Heartbeat data is external runtime telemetry. It does not trigger scheduling,
 ranking, pricing, or execution.
 
-## 4. Developer Console
+## 4. Developer Access
 
-Open `/developers` to view Profile, API Keys, Agents, Capabilities, and the
-read-only Usage projection. The Console keeps plaintext keys only in current
-React state; it does not write them to browser storage.
+There is no public Developer Console in the Developer Preview. Use the
+[Preview credential issuance process](developer/PREVIEW_CREDENTIALS_EN.md):
+`POST /v1/developers/register` returns the primary key once, and
+`POST /v1/developers/api-keys` creates scoped deployment keys. The public
+website entry is `/developers/access`. Documentation must not invent or link a
+Console URL.
 
 ## 5. Public Agent registration
 
-Open `/developers/agents` or call the registration API directly:
+Call the registration API directly:
 
 ```http
 POST /v1/agents/register
@@ -199,7 +202,7 @@ live under `examples/`.
 
 Existing G10.3 primary keys are migrated as wildcard compatibility records and
 continue to work. New keys are independently scoped and revocable. The
-`@aep/sdk` Agent Card indexing and Capability extraction behavior is unchanged.
+`@aepai/sdk` Agent Card indexing and Capability extraction behavior is unchanged.
 
 G17.1/G17.2 include no Marketplace, Mainnet Token, Trading, DAO, Billing,
 Ranking, Auto Matching, Token Reward, Agent Runtime, or new economic decision
@@ -235,6 +238,7 @@ The registry verifies ownership, Capability binding, public HTTPS/DNS safety,
 and configuration safety. Do not send API tokens, credentials, signatures,
 private keys, or wallet custody material; these fields are rejected. Adapter
 registration does not call, host, or modify the runtime.
+
 ## Retrying remote operations safely
 
 Send one stable `Idempotency-Key` when creating remote A2A Execution, x402

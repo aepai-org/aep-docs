@@ -17,6 +17,10 @@ Developer Preview 示例集展示 AI Agent（人工智能智能体）的 Agent C
 
 源代码目标：<https://github.com/aepai-org/aep-examples>
 
+TypeScript 示例通过 `npm install` 安装并 Import 公开 `@aepai/sdk` Package。
+Python 示例从公开 `aep-ai-sdk` Distribution Import `aep_sdk`。任何示例都不得
+Import 私有 Monorepo 路径。
+
 ## 安全使用
 
 - 注册前替换 `.example` 端点。
