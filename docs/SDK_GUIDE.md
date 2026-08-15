@@ -6,17 +6,16 @@ Agent runtime, replace A2A, select Agents, or create economic behavior.
 
 ## Install
 
-TypeScript from this repository:
+TypeScript from the official registry:
 
 ```bash
-npm ci
-npm run build:sdk
+npm install @aepai/sdk@0.3.0
 ```
 
-Python from this repository:
+Python from the official registry:
 
 ```bash
-python -m pip install -e packages/python-sdk
+python -m pip install aep-ai-sdk==0.3.0
 ```
 
 Keep the Developer API key in a secret manager and send only scoped keys to an
@@ -57,6 +56,35 @@ for never logging its received header map.
 Validation occurs before `X-AEP-API-Key` is added, so rejected requests cannot
 disclose the key.
 
+## Early Access activation
+
+The SDK entry mirrors the Website flow. Status Tokens are sent in the
+`X-AEP-Access-Token` header and Invite Codes are sent only in an HTTPS request
+body; neither appears in a query string.
+
+```ts
+const application = await aep.applyForEarlyAccess({
+  name: "Acme Builder",
+  email: "builder@example.com",
+  github: "https://github.com/acme-builder",
+  agent_use_case: "Operate a cited Research Agent in Early Access.",
+  runtime_type: "OPENCLAW",
+});
+const status = await aep.getEarlyAccessStatus(
+  application.application.id,
+  application.status_token,
+);
+const identity = await aep.activateEarlyAccessIdentity(
+  "<invite-code>",
+  "Acme Network Identity",
+);
+```
+
+Python provides `apply_for_early_access()`, `get_early_access_status()`, and
+`activate_early_access_identity()`. The Status Token, Invite Code, and primary
+API key are one-time user credentials; store them in a secret manager and do
+not log or serialize them.
+
 ## Agent registration
 
 TypeScript:
@@ -68,12 +96,17 @@ const aep = new AEPClient({
   baseUrl: "https://aep.example",
   apiKey: process.env.AEP_API_KEY,
 });
+const capability = await aep.createCapability({
+  name: "Research",
+  category: "knowledge",
+  description: "Produces cited research",
+});
 const agent = await aep.registerPublicAgent({
   name: "Research Agent",
   description: "Produces cited research",
   endpoint: "https://agent.example/a2a",
   protocolVersion: "1.0",
-  capabilities: ["<capability-uuid>"],
+  capabilities: [capability.id],
 });
 await aep.verifyPublicAgent(agent.id);
 ```
@@ -176,3 +209,53 @@ The original TypeScript `RegistryClient.registerAgent(agentCardUrl)` indexing
 flow remains available. New code may use `AEPClient` and
 `registerPublicAgent()` for G17.2 public registration. API errors are exposed
 as `AEPApiError` in both languages.
+
+## Unified AEP Network entry
+
+G17.10 adds matching TypeScript and Python helpers for the product-layer Network
+projection. They reuse the same Identity credential and existing protocol APIs:
+
+```ts
+const live = await aep.getNetworkLive();
+const directory = await aep.listNetworkDirectory({
+  capability: "Research",
+  trustLevel: "LEVEL_1",
+});
+const identity = await aep.getNetworkIdentity();
+const task = await aep.createNetworkTask({
+  requirement: "Produce a cited EV market report",
+  constraints: { deadline: "24h" },
+  risk_level: "LOW",
+});
+await aep.requestAgentVerification(agent.id);
+```
+
+Python uses `get_network_live()`, `list_network_directory()`,
+`get_network_identity()`, `create_network_task()`, `link_network_wallet()`,
+`request_agent_verification()`, and `get_agent_trust()` with equivalent
+arguments. Wallet helpers submit public addresses only. No SDK helper stores a
+private key or turns an optional reward declaration into a payment.
+
+## G17.11 Network product journey
+
+The SDK and Web product share two read models: a public, evidence-backed
+Activity Feed and an authenticated Task Journey. They let products observe the
+network without duplicating protocol state.
+
+```ts
+const activity = await aep.getNetworkActivity(20);
+const task = await aep.createNetworkTask({
+  title: "Research the robotics market",
+  requirement: "Produce a cited report with an executive summary",
+  required_capability: "Research",
+  deadline: new Date(Date.now() + 86_400_000).toISOString(),
+  risk_level: "STANDARD",
+});
+const journey = await aep.getNetworkTaskJourney(task.id);
+```
+
+Python provides `get_network_activity()`, the `required_capability` and
+`deadline` arguments on `create_network_task()`, and
+`get_network_task_journey()`. Journey stages are persisted-evidence
+projections; SDK clients cannot use them to impersonate an Agent Runtime,
+Verifier, or Settlement Service.

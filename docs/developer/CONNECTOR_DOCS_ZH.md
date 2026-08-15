@@ -108,13 +108,13 @@ Developer Preview Connector 使用 1.0 之前的语义化版本。持久部署�
 并同步升级相关 AEP Connector 包：
 
 ```bash
-openclaw plugins install npm:@aepai/openclaw@0.1.0
-python -m pip install "aep-ai-connectors==0.1.0" "aep-ai-hermes==0.1.0"
+openclaw plugins install npm:@aepai/openclaw@0.2.0
+python -m pip install "aep-ai-connectors==0.2.0" "aep-ai-hermes==0.2.0"
 ```
 
 OpenClaw Connector `0.1.0` 要求 OpenClaw Plugin API 和 Gateway
-`>=2026.7.2-beta.6`。Hermes Connector `0.1.x` 要求 Python 3.12，并只兼容
-`aep-ai-connectors` 的 `0.1.x` 系列。变更固定版本前必须查看 Release Notes，
+`>=2026.7.2-beta.6`。Hermes Connector `0.2.x` 要求 Python 3.12，并只兼容
+`aep-ai-connectors` 的 `0.2.x` 系列。变更固定版本前必须查看 Release Notes，
 并重新执行 Agent 注册与 Heartbeat 验证。Developer Preview 不承诺跨 Minor 版本兼容。
 
 ## 通用连接流程

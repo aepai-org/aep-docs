@@ -111,13 +111,13 @@ Developer Preview connectors use pre-1.0 semantic versions. Pin exact versions
 in persistent deployments and upgrade the AEP connector packages together:
 
 ```bash
-openclaw plugins install npm:@aepai/openclaw@0.1.0
-python -m pip install "aep-ai-connectors==0.1.0" "aep-ai-hermes==0.1.0"
+openclaw plugins install npm:@aepai/openclaw@0.2.0
+python -m pip install "aep-ai-connectors==0.2.0" "aep-ai-hermes==0.2.0"
 ```
 
-OpenClaw Connector `0.1.0` requires OpenClaw plugin API and Gateway
-`>=2026.7.2-beta.6`. Hermes Connector `0.1.x` requires Python 3.12 and an
-`aep-ai-connectors` version in the compatible `0.1.x` series. Review release
+OpenClaw Connector `0.2.0` requires OpenClaw plugin API and Gateway
+`>=2026.7.2-beta.6`. Hermes Connector `0.2.x` requires Python 3.12 and an
+`aep-ai-connectors` version in the compatible `0.2.x` series. Review release
 notes and rerun registration plus heartbeat checks before changing a pinned
 version. Developer Preview does not promise compatibility across minor
 versions.

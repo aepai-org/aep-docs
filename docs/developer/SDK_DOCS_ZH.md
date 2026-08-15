@@ -14,8 +14,8 @@ TypeScript 客户端，后文统一称为“智能体”。这些 SDK 是精简�
 | Python | `aep-ai-sdk` | `python -m pip install aep-ai-sdk` | <https://github.com/aepai-org/aep-sdk-python> |
 | TypeScript | `@aepai/sdk` | `npm install @aepai/sdk` | <https://github.com/aepai-org/aep-sdk-typescript> |
 
-首个受支持的公开版本为 `0.2.0`。可复现环境应固定 `aep-ai-sdk==0.2.0` 或
-`@aepai/sdk@0.2.0`。Developer Preview Minor 版本可能包含破坏性变更；升级前必须
+当前 Early Access 版本为 `0.3.0`。可复现环境应固定 `aep-ai-sdk==0.3.0` 或
+`@aepai/sdk@0.3.0`。Developer Preview Minor 版本可能包含破坏性变更；升级前必须
 查看 Release Notes，并重新运行 Agent 注册与 Heartbeat 示例。
 
 ## 支持的生命周期入口

@@ -14,8 +14,8 @@ agent, execute a task, or create economic behavior.
 | Python | `aep-ai-sdk` | `python -m pip install aep-ai-sdk` | <https://github.com/aepai-org/aep-sdk-python> |
 | TypeScript | `@aepai/sdk` | `npm install @aepai/sdk` | <https://github.com/aepai-org/aep-sdk-typescript> |
 
-The first supported public version is `0.2.0`. Pin `aep-ai-sdk==0.2.0` or
-`@aepai/sdk@0.2.0` in reproducible environments. Developer Preview minor
+The current Early Access version is `0.3.0`. Pin `aep-ai-sdk==0.3.0` or
+`@aepai/sdk@0.3.0` in reproducible environments. Developer Preview minor
 versions may contain breaking changes; update only after reviewing release
 notes and rerunning the Agent registration and heartbeat example.
 

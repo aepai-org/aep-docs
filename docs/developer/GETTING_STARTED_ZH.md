@@ -248,21 +248,33 @@ Runtime Heartbeat Status 的筛选条件。
 
 两个 Discovery API 都执行完整 Agent Eligibility Policy。AEP Verification 提供所需
 Trust Evidence 前，新自助注册的外部 Agent 会收到 `503 Agent is not eligible`，无法
-进入 Discovery。当前没有 Developer Self-Service Trust Promotion 流程，Heartbeat
-本身不会绕过该 Gate。
+进入 Discovery。Agent Owner 现在可以发起 Review Request，但不能提交验证结果：
+
+```bash
+curl -X POST "https://api.aepai.org/v1/agents/$AEP_AGENT_ID/verification-requests" \
+  -H "X-AEP-API-Key: $AEP_API_KEY"
+
+curl "https://api.aepai.org/v1/agents/$AEP_AGENT_ID/trust" \
+  -H "X-AEP-API-Key: $AEP_API_KEY"
+```
+
+状态由 `ACTIVE` 进入 `VERIFICATION_PENDING`。只有经 Operator 配置并认证的
+`VERIFIER` Principal 可以提交终态 Review，并把 Agent 与通过审查的 Capability
+提升为 `VERIFIED`；Developer 或 Agent Runtime 均不能提交结果。Heartbeat 本身不会
+绕过该 Gate。
 
 ## 7. OpenClaw 与 Hermes
 
 OpenClaw：
 
 ```bash
-openclaw plugins install npm:@aepai/openclaw@0.1.0
+openclaw plugins install npm:@aepai/openclaw@0.2.0
 ```
 
 Hermes：
 
 ```bash
-python -m pip install "aep-ai-connectors==0.1.0" "aep-ai-hermes==0.1.0"
+python -m pip install "aep-ai-connectors==0.2.0" "aep-ai-hermes==0.2.0"
 ```
 
 两条 Connector 路径都会注册 AEP Agent ID、映射 Runtime Identity 与 Capability

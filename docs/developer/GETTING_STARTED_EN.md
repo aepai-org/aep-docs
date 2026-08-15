@@ -257,21 +257,34 @@ Capability to `VERIFIED` or `PROVEN`.
 Both Discovery APIs enforce the full Agent Eligibility policy. Until AEP
 verification supplies the required trust evidence, a newly self-service
 registered external Agent receives `503 Agent is not eligible` and is not
-discoverable. There is currently no Developer self-service flow for this trust
-promotion. Heartbeat alone does not bypass the gate.
+discoverable. The owning Developer can now request review without supplying a
+result:
+
+```bash
+curl -X POST "https://api.aepai.org/v1/agents/$AEP_AGENT_ID/verification-requests" \
+  -H "X-AEP-API-Key: $AEP_API_KEY"
+
+curl "https://api.aepai.org/v1/agents/$AEP_AGENT_ID/trust" \
+  -H "X-AEP-API-Key: $AEP_API_KEY"
+```
+
+The status progresses from `ACTIVE` to `VERIFICATION_PENDING`. Only an
+operator-authenticated `VERIFIER` principal can submit the terminal review and
+promote the Agent and reviewed Capabilities to `VERIFIED`; a Developer or Agent
+Runtime cannot submit that result. Heartbeat alone does not bypass the gate.
 
 ## 7. OpenClaw and Hermes
 
 OpenClaw:
 
 ```bash
-openclaw plugins install npm:@aepai/openclaw@0.1.0
+openclaw plugins install npm:@aepai/openclaw@0.2.0
 ```
 
 Hermes:
 
 ```bash
-python -m pip install "aep-ai-connectors==0.1.0" "aep-ai-hermes==0.1.0"
+python -m pip install "aep-ai-connectors==0.2.0" "aep-ai-hermes==0.2.0"
 ```
 
 Both Connector paths register the AEP Agent ID, map the Runtime Identity and
